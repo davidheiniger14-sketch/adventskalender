@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Adventskalender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+</head>
+<body>
+<canvas id="schnee" aria-hidden="true"></canvas>
+
+<!-- Anmeldung -->
+<section id="login" class="login">
+  <div class="login-karte">
+    <div class="login-stern">✦</div>
+    <h1>Ein Adventskalender</h1>
+    <p class="untertitel">nur für dich</p>
+    <form id="login-form" autocomplete="off">
+      <input id="passwort" type="password" placeholder="Passwort" autocomplete="current-password" required>
+      <label class="merken"><input type="checkbox" id="merken" checked> auf diesem Gerät merken</label>
+      <button type="submit">Öffnen</button>
+      <p id="login-fehler" class="fehler" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Kalender -->
+<main id="kalender" class="kalender" hidden>
+  <header class="kopf">
+    <h1 id="titel">Adventskalender</h1>
+    <p id="untertitel" class="untertitel"></p>
+    <p id="countdown" class="countdown"></p>
+  </header>
+  <div id="raster" class="raster"></div>
+  <footer class="fuss"><button id="abmelden" class="link-knopf">abmelden</button></footer>
+</main>
+
+<!-- Türchen-Inhalt -->
+<div id="dialog" class="dialog" hidden>
+  <div class="dialog-hintergrund" data-schliessen></div>
+  <article class="dialog-karte" role="dialog" aria-modal="true" aria-labelledby="dialog-titel">
+    <button class="schliessen" data-schliessen aria-label="Schliessen">×</button>
+    <div class="dialog-tag" id="dialog-tag"></div>
+    <h2 id="dialog-titel"></h2>
+    <div id="dialog-inhalt"></div>
+  </article>
+</div>
+
+<div id="hinweis" class="toast" role="status"></div>
+
+<script src="daten.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
