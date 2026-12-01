@@ -65,7 +65,7 @@
     } catch (e) {
       speicher.loeschen(SPEICHER_PW);
       if (!still) {
-        $("#login-fehler").textContent = e.message === "keine-daten" ? "Die Daten fehlen noch." : "Das Passwort stimmt leider nicht.";
+        $("#login-fehler").textContent = e.message === "keine-daten" ? "D Date fähled no." : "Das Passwort stimmt leider nöd.";
         $(".login-karte").classList.remove("wackeln");
         void $(".login-karte").offsetWidth;
         $(".login-karte").classList.add("wackeln");
@@ -88,7 +88,7 @@
     $("#login").hidden = true;
     $("#kalender").hidden = false;
     $("#titel").textContent = daten.titel || "Adventskalender";
-    $("#untertitel").textContent = (window.KALENDER_VORSCHAU ? "Vorschau: alle Türchen offen · " : "") + (daten.untertitel || "");
+    $("#untertitel").textContent = (window.KALENDER_VORSCHAU ? "Vorschau: alli Türli offe · " : "") + (daten.untertitel || "");
     zeichneRaster();
     aktualisiereCountdown();
     setInterval(() => { aktualisiereCountdown(); zeichneRaster(); }, 60_000);
@@ -119,17 +119,17 @@
   function aktualisiereCountdown() {
     const h = heuteZuerich();
     const el = $("#countdown");
-    if (h.monat === 12 && h.tag < 24) el.textContent = `Noch ${24 - h.tag} ${24 - h.tag === 1 ? "Tag" : "Tage"} bis Heiligabend ✨`;
-    else if (h.monat === 12 && h.tag === 24) el.textContent = "Heute ist Heiligabend ✨";
-    else if (h.monat === 12) el.textContent = "Frohe Weihnachten ✨";
-    else el.textContent = "Am 1. Dezember geht es los ✨";
+    if (h.monat === 12 && h.tag < 24) el.textContent = `No ${24 - h.tag} ${24 - h.tag === 1 ? "Tag" : "Täg"} bis Heiligabig ✨`;
+    else if (h.monat === 12 && h.tag === 24) el.textContent = "Hüt isch Heiligabig ✨";
+    else if (h.monat === 12) el.textContent = "Schöni Wiehnachte ✨";
+    else el.textContent = "Am 1. Dezämber gahts los ✨";
   }
 
   function klickTuer(tag, knopf) {
     if (!istOffenBar(tag)) {
       const h = heuteZuerich();
       const rest = h.monat === 12 ? tag - h.tag : null;
-      toast(rest ? `Geduld, mein Schatz. Noch ${rest} ${rest === 1 ? "Tag" : "Tage"} 💛` : "Dieses Türchen ist noch verschlossen 💛");
+      toast(rest ? `Gedult, mis Schätzli. No ${rest} ${rest === 1 ? "Tag" : "Täg"} 💛` : "Das Türli isch no zue 💛");
       knopf.classList.remove("wackeln"); void knopf.offsetWidth; knopf.classList.add("wackeln");
       return;
     }
@@ -143,7 +143,7 @@
   // ---------- Dialog & Türchen-Typen ----------
   function oeffneDialog(tag) {
     const t = (daten.tueren || []).find((x) => x.tag === tag) || { typ: "text", titel: "Überraschung", text: "Hier kommt bald etwas Schönes hin." };
-    $("#dialog-tag").textContent = `${tag}. Dezember`;
+    $("#dialog-tag").textContent = `${tag}. Dezämber`;
     $("#dialog-titel").textContent = t.titel || "";
     const inhalt = $("#dialog-inhalt");
     inhalt.innerHTML = "";
@@ -166,7 +166,7 @@
   function belohnung(el, t) {
     const d = document.createElement("div");
     d.className = "belohnung";
-    d.innerHTML = bild({ bild: t.belohnungBild }) + absatz(t.belohnung || "Geschafft! 💛");
+    d.innerHTML = bild({ bild: t.belohnungBild }) + absatz(t.belohnung || "Gschafft! 💛");
     el.appendChild(d);
     d.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -180,9 +180,9 @@
     },
     raetsel(el, t) {
       el.innerHTML = `${absatz(t.text)}<p><strong>${esc(t.frage)}</strong></p>
-        <form class="raetsel-form"><input type="text" placeholder="Deine Antwort" aria-label="Antwort"><button type="submit">Prüfen</button></form>
+        <form class="raetsel-form"><input type="text" placeholder="Dini Antwort" aria-label="Antwort"><button type="submit">Prüefe</button></form>
         <p class="raetsel-rueckmeldung" aria-live="polite"></p>
-        ${t.hinweis ? '<button type="button" class="hinweis-knopf">Kleiner Tipp?</button>' : ""}`;
+        ${t.hinweis ? '<button type="button" class="hinweis-knopf">Chlinä Tipp?</button>' : ""}`;
       const antworten = [].concat(t.antwort || []).map(normal);
       const rueck = el.querySelector(".raetsel-rueckmeldung");
       let versuche = 0, geloest = false;
@@ -196,7 +196,7 @@
           belohnung(el, t);
         } else {
           versuche++;
-          rueck.textContent = versuche > 2 && t.hinweis ? "Noch nicht ganz. Vielleicht hilft der Tipp?" : "Noch nicht ganz, versuch es nochmal 😊";
+          rueck.textContent = versuche > 2 && t.hinweis ? "No nöd ganz. Villicht hilft de Tipp?" : "No nöd ganz, probiers nomal 😊";
         }
       });
       const hk = el.querySelector(".hinweis-knopf");
@@ -215,7 +215,7 @@
     memory(el, t, fertig) {
       const symbole = (t.symbole || ["🎄", "⛄", "🎁", "❤️", "⭐", "🍪", "🦌", "🔔"]).slice(0, 8);
       const karten = [...symbole, ...symbole].sort(() => Math.random() - .5);
-      el.innerHTML = `<div class="spiel-status">Finde alle Paare. Züge: <span>0</span></div><div class="memory"></div>`;
+      el.innerHTML = `<div class="spiel-status">Find alli Päärli. Züg: <span>0</span></div><div class="memory"></div>`;
       const gitter = el.querySelector(".memory"), zaehler = el.querySelector("span");
       let erste = null, sperre = false, zuege = 0, gefunden = 0;
       karten.forEach((s) => {
@@ -242,7 +242,7 @@
     sterne(el, t, fertig) {
       const ziel = t.ziel || 15, zeit = t.sekunden || 25;
       el.innerHTML = `<div class="fangfeld"><div class="fang-anzeige"><span>⭐ 0 / ${ziel}</span><span>⏱ ${zeit}s</span></div>
-        <button type="button" class="fang-start">Los geht's</button></div>`;
+        <button type="button" class="fang-start">Los gahts</button></div>`;
       const feld = el.querySelector(".fangfeld");
       const [punkteEl, zeitEl] = el.querySelectorAll(".fang-anzeige span");
       const start = el.querySelector(".fang-start");
@@ -258,7 +258,7 @@
         function stopp() { laeuft = false; clearInterval(takt); clearInterval(spawner); feld.querySelectorAll(".fang-objekt").forEach((o) => o.remove()); }
         function verloren() {
           const b = document.createElement("button");
-          b.type = "button"; b.className = "fang-start"; b.textContent = "Nochmal versuchen";
+          b.type = "button"; b.className = "fang-start"; b.textContent = "Nomal probiere";
           b.addEventListener("click", () => { b.remove(); SPIELE.sterne(el, t, fertig); });
           feld.appendChild(b);
         }
@@ -288,10 +288,10 @@
       const wort = String(t.wort || "WEIHNACHTEN").toUpperCase();
       let buchstaben = [...wort].sort(() => Math.random() - .5);
       if (buchstaben.join("") === wort) buchstaben.reverse();
-      el.innerHTML = `<div class="spiel-status">Tippe die Buchstaben in der richtigen Reihenfolge an.</div>
+      el.innerHTML = `<div class="spiel-status">Tipp d Buechstabe i de richtige Reihefolg aa.</div>
         <p style="font-size:1.6rem;letter-spacing:.3em;min-height:2.2rem;font-weight:600" class="loesung"></p>
         <div class="buchstaben" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem"></div>
-        <button type="button" class="hinweis-knopf zurueck">zurücksetzen</button>`;
+        <button type="button" class="hinweis-knopf zurueck">vo vorne</button>`;
       const loesung = el.querySelector(".loesung"), feld = el.querySelector(".buchstaben");
       let eingabe = "";
       const zeichne = () => {
