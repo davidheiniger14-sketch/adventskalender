@@ -190,7 +190,7 @@
         e.preventDefault();
         if (geloest) return;
         const eingabe = normal(el.querySelector("input").value);
-        if (antworten.includes(eingabe)) {
+        if (antworten.includes(eingabe) || (t.enthaelt && antworten.some((a) => a && eingabe.includes(a)))) {
           geloest = true;
           rueck.textContent = "Richtig! 🎉";
           belohnung(el, t);
