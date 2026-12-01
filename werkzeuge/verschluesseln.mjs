@@ -31,4 +31,10 @@ const geheim = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv 
 const b64 = (u) => Buffer.from(u).toString("base64");
 const ausgabe = `// Verschlüsselte Inhalte des Adventskalenders. Ohne Passwort nicht lesbar.\nwindow.KALENDER_VERSCHLUESSELT = ${JSON.stringify({ iter, salt: b64(salt), iv: b64(iv), daten: b64(geheim) })};\n`;
 writeFileSync(ziel, ausgabe);
+// Versionsnummer in index.html erneuern, damit Handys keine alte Version aus dem Cache zeigen
+const indexPfad = resolve(dirname(resolve(ziel)), "index.html");
+if (existsSync(indexPfad)) {
+  const v = Date.now().toString(36);
+  writeFileSync(indexPfad, readFileSync(indexPfad, "utf8").replace(/\?v=[a-z0-9]+"/g, `?v=${v}"`));
+}
 console.log(`OK: ${ziel} (${(ausgabe.length / 1024).toFixed(0)} KB, ${ohneNotizen.tueren.length} Türchen)`);
