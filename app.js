@@ -129,7 +129,7 @@
     if (!istOffenBar(tag)) {
       const h = heuteZuerich();
       const rest = h.monat === 12 ? tag - h.tag : null;
-      toast(rest ? `Gedult, miin Schazz. No ${rest} ${rest === 1 ? "Tag" : "Täg"} 💛` : "Das Türli isch no zue 💛");
+      toast(rest ? `Geduld, miin Schazz. No ${rest} ${rest === 1 ? "Tag" : "Täg"} 💛` : "Das Türli isch no zue 💛");
       knopf.classList.remove("wackeln"); void knopf.offsetWidth; knopf.classList.add("wackeln");
       return;
     }
