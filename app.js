@@ -34,6 +34,7 @@
     return { jahr: +teile.year, monat: +teile.month, tag: +teile.day };
   }
   function istOffenBar(tag) {
+    if (window.KALENDER_VORSCHAU) return true; // nur in Davids privater Vorschau gesetzt
     const h = heuteZuerich();
     const jahr = daten.jahr || h.jahr;
     if (h.jahr > jahr) return true;
@@ -87,7 +88,7 @@
     $("#login").hidden = true;
     $("#kalender").hidden = false;
     $("#titel").textContent = daten.titel || "Adventskalender";
-    $("#untertitel").textContent = daten.untertitel || "";
+    $("#untertitel").textContent = (window.KALENDER_VORSCHAU ? "Vorschau: alle Türchen offen · " : "") + (daten.untertitel || "");
     zeichneRaster();
     aktualisiereCountdown();
     setInterval(() => { aktualisiereCountdown(); zeichneRaster(); }, 60_000);
