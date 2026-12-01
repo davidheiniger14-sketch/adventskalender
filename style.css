@@ -171,3 +171,8 @@ button:disabled { opacity: .6; cursor: wait; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Beschlagener Spiegel */
+.spiegel { position: relative; border-radius: 12px; overflow: hidden; margin: .5rem 0 1rem; border: 6px solid #d9c49a; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.spiegel img { display: block; width: 100%; margin: 0; border-radius: 0; box-shadow: none; }
+.spiegel canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }

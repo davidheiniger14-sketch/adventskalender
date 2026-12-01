@@ -129,7 +129,7 @@
     if (!istOffenBar(tag)) {
       const h = heuteZuerich();
       const rest = h.monat === 12 ? tag - h.tag : null;
-      toast(rest ? `Gedult, mis Schätzli. No ${rest} ${rest === 1 ? "Tag" : "Täg"} 💛` : "Das Türli isch no zue 💛");
+      toast(rest ? `Gedult, miin Schazz. No ${rest} ${rest === 1 ? "Tag" : "Täg"} 💛` : "Das Türli isch no zue 💛");
       knopf.classList.remove("wackeln"); void knopf.offsetWidth; knopf.classList.add("wackeln");
       return;
     }
@@ -175,7 +175,7 @@
     text(el, t) { el.innerHTML = absatz(t.text) + unterschrift(t); },
     foto(el, t) { el.innerHTML = bild(t) + absatz(t.text) + unterschrift(t); },
     gutschein(el, t) {
-      el.innerHTML = `${absatz(t.text)}<div class="gutschein"><div class="gutschein-titel">Gutschein</div>
+      el.innerHTML = `${absatz(t.text)}<div class="gutschein"><div class="gutschein-titel">${esc(t.gutscheinTitel || "Gutschii")}</div>
         <p><strong>${esc(t.gutschein || "")}</strong></p>${t.kleingedrucktes ? `<small>${esc(t.kleingedrucktes)}</small>` : ""}</div>${unterschrift(t)}`;
     },
     raetsel(el, t) {
@@ -281,6 +281,47 @@
           setTimeout(() => s.remove(), 1500);
         }
       });
+    },
+
+    spiegel(el, t, fertig) {
+      // Beschlagener Spiegel: mit dem Finger frei wischen, bis das Bild sichtbar ist
+      el.innerHTML = `<div class="spiel-status">Wüsch mit em Finger über de Spiegel.</div>
+        <div class="spiegel"><img alt="${esc(t.bildtext || "")}"><canvas></canvas></div>`;
+      const box = el.querySelector(".spiegel"), img = box.querySelector("img"), c = box.querySelector("canvas"), ctx = c.getContext("2d");
+      let fertigGemeldet = false, zuletzt = null, striche = 0;
+      img.onload = () => {
+        c.width = img.naturalWidth > 900 ? 900 : img.naturalWidth;
+        c.height = Math.round(c.width * img.naturalHeight / img.naturalWidth);
+        const g = ctx.createLinearGradient(0, 0, c.width, c.height);
+        g.addColorStop(0, "#dfe7ef"); g.addColorStop(1, "#b9c7d6");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "rgba(255,255,255,.5)";
+        for (let i = 0; i < 400; i++) { ctx.beginPath(); ctx.arc(Math.random() * c.width, Math.random() * c.height, Math.random() * 3 + .5, 0, Math.PI * 2); ctx.fill(); }
+        ctx.fillStyle = "rgba(60,80,110,.55)"; ctx.font = `${Math.round(c.width / 14)}px "Dancing Script", cursive`; ctx.textAlign = "center";
+        ctx.fillText("❤", c.width / 2, c.height / 2);
+      };
+      img.src = t.bild;
+      const pos = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+      const wische = (e) => {
+        if (fertigGemeldet) return;
+        const [x, y] = pos(e);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = c.width / 9; ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath(); ctx.moveTo(...(zuletzt || [x, y])); ctx.lineTo(x, y); ctx.stroke();
+        ctx.globalCompositeOperation = "source-over";
+        zuletzt = [x, y];
+        if (++striche % 15 === 0) pruefe();
+      };
+      const pruefe = () => {
+        if (fertigGemeldet) return;
+        const d = ctx.getImageData(0, 0, c.width, c.height).data;
+        let frei = 0, n = 0;
+        for (let i = 3; i < d.length; i += 64) { n++; if (d[i] < 40) frei++; }
+        if (frei / n > .6) { fertigGemeldet = true; c.style.transition = "opacity 1s"; c.style.opacity = 0; setTimeout(fertig, 900); }
+      };
+      c.addEventListener("pointerdown", (e) => { c.setPointerCapture(e.pointerId); zuletzt = null; wische(e); });
+      c.addEventListener("pointermove", (e) => { if (e.buttons || e.pointerType === "touch") wische(e); });
+      c.addEventListener("pointerup", () => { zuletzt = null; pruefe(); });
     },
 
     wort(el, t, fertig) {
